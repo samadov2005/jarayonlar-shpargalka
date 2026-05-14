@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jarayonlar tadqiqoti savol-javoblari</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">JT</span>
+      <div>
+        <h1>Jarayonlar tadqiqoti</h1>
+        <p>Word fayldagi savollar bo‘yicha qidiruv va tayyor javoblar</p>
+      </div>
+    </div>
+    <form class="search" id="searchForm">
+      <label for="searchInput">Savol yoki kalit so‘z</label>
+      <div class="search-row">
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Masalan: transport, simpleks, Markov...">
+        <button type="submit" title="Qidirish" aria-label="Qidirish">
+          <span class="icon">⌕</span>
+          <span>Qidirish</span>
+        </button>
+      </div>
+      <div class="suggestions" id="suggestions" role="listbox"></div>
+    </form>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="stats" id="stats"></div>
+      <div class="filters">
+        <button class="filter active" data-filter="all">Barchasi</button>
+        <button class="filter" data-filter="theory">Nazariy</button>
+        <button class="filter" data-filter="practice">Amaliy</button>
+      </div>
+      <div class="results" id="results"></div>
+    </aside>
+
+    <section class="answer-panel" id="answerPanel">
+      <div class="empty">
+        <h2>Savolni qidiring yoki chapdan tanlang</h2>
+        <p>Yozayotganingizda taxminiy mos savollar ko‘rinadi. Tanlangan savolning javobi shu yerda ochiladi.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="solutions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
