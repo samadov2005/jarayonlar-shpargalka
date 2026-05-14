@@ -101,13 +101,18 @@ function highlight(text, query) {
   return out;
 }
 
-function selectQuestion(id) {
+function selectQuestion(id, options = {}) {
   const q = state.questions.find(item => item.id === id);
   if (!q) return;
   state.selectedId = id;
   renderResults();
   renderAnswer(q);
   els.suggestions.classList.remove("open");
+  if (options.scrollToAnswer && window.matchMedia("(max-width: 860px)").matches) {
+    requestAnimationFrame(() => {
+      els.panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 }
 
 function topicFor(question) {
@@ -315,17 +320,17 @@ els.input.addEventListener("input", event => {
 
 els.form.addEventListener("submit", event => {
   event.preventDefault();
-  if (state.filtered[0]) selectQuestion(state.filtered[0].id);
+  if (state.filtered[0]) selectQuestion(state.filtered[0].id, { scrollToAnswer: true });
 });
 
 els.suggestions.addEventListener("click", event => {
   const button = event.target.closest("[data-id]");
-  if (button) selectQuestion(button.dataset.id);
+  if (button) selectQuestion(button.dataset.id, { scrollToAnswer: true });
 });
 
 els.results.addEventListener("click", event => {
   const button = event.target.closest("[data-id]");
-  if (button) selectQuestion(button.dataset.id);
+  if (button) selectQuestion(button.dataset.id, { scrollToAnswer: true });
 });
 
 els.filters.forEach(button => {
